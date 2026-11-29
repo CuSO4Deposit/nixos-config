@@ -99,6 +99,10 @@ let
         index = 13;
       }
       {
+        name = "Wastebin";
+        index = 14;
+      }
+      {
         name = "lexikos:restic";
         index = 16;
       }
@@ -231,6 +235,10 @@ in
               {
                 name = "Wakapi";
                 file = "wakapi";
+              }
+              {
+                name = "Wastebin";
+                file = "wastebin";
               }
               { file = "ef-3-e69-f0"; }
             ];
