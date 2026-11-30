@@ -112,6 +112,11 @@
           devShells.default = pkgs.mkShell {
             shellHook = ''
               ${config.pre-commit.shellHook}
+
+              if git_common_dir="$(${config.pre-commit.settings.gitPackage}/bin/git rev-parse --path-format=absolute --git-common-dir 2>/dev/null)"; then
+                ${pkgs.nix}/bin/nix-store --add-root "$git_common_dir/pre-commit-runtime" \
+                  --indirect --realise ${config.pre-commit.settings.package} >/dev/null
+              fi
             '';
             packages = config.pre-commit.settings.enabledPackages;
           };
