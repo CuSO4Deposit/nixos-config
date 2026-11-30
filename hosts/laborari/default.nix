@@ -1,5 +1,6 @@
 {
   config,
+  lib,
   pkgs,
   ...
 }:
@@ -33,6 +34,24 @@
 
   services.terraria.enable = false;
   nightcord.terraria2.enable = false;
+
+  systemd.timers.fstrim.timerConfig = {
+    OnCalendar = lib.mkForce [ "Sun *-*-* 21:00:00" ];
+    RandomizedDelaySec = lib.mkForce "0";
+    Persistent = lib.mkForce false;
+  };
+
+  systemd.services.fstrim.serviceConfig.ExecCondition =
+    map (unit: "!${config.systemd.package}/bin/systemctl --quiet is-active ${unit}")
+      [
+        "nix-auto-build.service"
+        "nix-auto-build-gc.service"
+        "nix-gc.service"
+        "nix-optimise.service"
+        "archive-firefox.service"
+        "restic-backups-laborari.service"
+        "restic-restore-test-laborari.service"
+      ];
 
   nightcord.internal-dns = {
     enable = true;
