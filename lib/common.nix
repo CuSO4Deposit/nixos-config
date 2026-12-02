@@ -7,7 +7,7 @@
   };
 
   shellAliases = {
-    a = "codex"; # a for agent (deepseek)
+    a = "opencode --auto"; # a for agent
     aa = "codex-gpt"; # aa for agent on gpt
     alg = "alias | grep";
     bat = "bat --theme=base16";
@@ -24,7 +24,7 @@
     lt = "eza --tree --level=2 --icons=auto --group-directories-first";
     n = "nvim";
     nf = "nf"; # nf for nix flake, shell function to use my flake
-    qa = "mkdir -p /tmp/agent && codex --cd /tmp/agent";
+    qa = "mkdir -p /tmp/agent && opencode --auto /tmp/agent";
     qaa = "mkdir -p /tmp/agent && codex-gpt --cd /tmp/agent";
     rgp = "rgp"; # rgp for ripgrep with pager
     sudonvim = "sudo -E -s nvim";
