@@ -21,7 +21,6 @@
     # package fails to build. See NixOS/nixpkgs#568692 and the fix PR #569006.
     nixpkgs-zotero.url = "github:NixOS/nixpkgs/7a0f122f5090cf4c2ade2a13a0e229d4e19ba71f";
     nixpkgs.url = "github:NixOS/nixpkgs/nixos-unstable";
-    nixpkgs-opencode.url = "github:NixOS/nixpkgs/229c5ce718318ff369cae88074fab7aed7a69bca";
     # Fixed nixpkgs that provides wemeet 3.26.10.401. Pinned so the
     # version-specific binary patch (Hunk 0) in derivations/wemeet-wayland
     # keeps applying even after `nix flake update`, and so wemeet's runtime

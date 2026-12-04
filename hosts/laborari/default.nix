@@ -13,7 +13,6 @@
     ../../modules/linux/restic-backup.nix
     ../../modules/linux/attic-cache.nix
     ../../modules/linux/nix-auto-build
-    ../../modules/linux/opencode-web.nix
     ../../modules/linux/office-wg.nix
     ../../modules/linux/server.nix
     ../../modules/linux/archive.nix
@@ -87,15 +86,6 @@
       file = ../../secrets/cloudflare-origin-key.pem.age;
       owner = "nginx";
       group = "nginx";
-    };
-    "opencode-nginx.conf" = {
-      file = ../../secrets/opencode-nginx.conf.age;
-      owner = "nginx";
-      group = "nginx";
-    };
-    "opencode-server-password" = {
-      file = ../../secrets/opencode-server-password.age;
-      owner = "cuso4d";
     };
     "file-nginx.conf" = {
       file = ../../secrets/file-nginx.conf.age;

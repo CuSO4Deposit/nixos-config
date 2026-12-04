@@ -44,7 +44,6 @@
       }
 
       include ${config.age.secrets."piwigo-nginx.conf".path};
-      include ${config.age.secrets."opencode-nginx.conf".path};
       include ${config.age.secrets."observable-nginx.conf".path};
       include ${config.age.secrets."file-nginx.conf".path};
     '';

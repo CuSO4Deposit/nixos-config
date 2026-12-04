@@ -8,7 +8,6 @@ let
   laborariAliases = [
     "attic.internal"
     "nix-auto-build.internal"
-    "opencode.internal"
   ];
   proximoAliases = [
     "fava.internal"
