@@ -1,38 +1,24 @@
 # ❄ My NixOS Config ❄
 
 [![Made with NixVim](https://img.shields.io/badge/Made_with-NixVim-7eb6e1.svg?style=flat-square&logo=neovim&logoColor=white)](https://github.com/nix-community/nixvim)
-[![NixOS Unstable](https://img.shields.io/badge/NixOS-26.11-5277C3.svg?style=flat-square&logo=NixOS&logoColor=white)](https://nixos.org)
+[![NixOS Unstable](https://img.shields.io/badge/NixOS-27.05pre-5277C3.svg?style=flat-square&logo=NixOS&logoColor=white)](https://nixos.org)
 [![Total Time](https://wakapi.depoze.xyz/api/badge/CuSO4D/interval:any/project:.nixos)](https://wakapi.dev)
+[![License: CC0-1.0](https://img.shields.io/badge/License-CC0_1.0-lightgrey.svg?style=flat-square)](https://creativecommons.org/publicdomain/zero/1.0/)
 
----
+One Nix Flake that builds everything I run: NixOS desktops and a server, an
+Ubuntu VPS through standalone home-manager, and a Mac through nix-darwin.
 
-This repository hosts the nix configurations that build my systems:
+## What's in here
 
-1. NixOS Desktops: NixOS with home-manager, Gnome as DE, Hyprland as compositor.
-2. ~~NixOS WSLs~~
-3. NixOS Servers
+The NixOS desktops and the server come from `mkDesktop` and `mkServer` in
+[`flake.nix`](./flake.nix). The Ubuntu VPS gets a standalone home-manager
+generation copied over SSH (`just switch-hm`), and the Mac uses nix-darwin.
+Each host's last-applied `flake.lock` is kept under `locks/<host>/`.
 
-## Components on my Desktop
+The server also runs an Attic binary cache on S3/MinIO for the LAN. On the
+client, [`internal-cache.nix`](./modules/linux/internal-cache.nix) shortens
+substituter timeouts and falls back to public mirrors.
 
-| Item             | Component                         |
-| ----             | ---------                         |
-| **Bar**          | [Waybar][waybar]                  |
-| **Browser**      | [Firefox][firefox]                |
-| **Compositor**   | [Hyprland][hyprland]              |
-| **DE**           | [GNOME][gnome]                    |
-| **Editor**       | [NixVim][nixvim]                  |
-| **Input Method** | [Fcitx5][fcitx5]                  |
-| **Launcher**     | [wofi][wofi]                      |
-| **Shell**        | [zsh][zsh] + [oh-my-zsh][ohmyzsh] |
-| **Terminal**     | [Ghostty][ghostty]                |
+## License
 
-[waybar]: https://github.com/Alexays/Waybar
-[firefox]: https://www.mozilla.org/en-US/firefox/new/
-[hyprland]: https://hyprland.org/
-[gnome]: https://www.gnome.org/
-[nixvim]: https://github.com/nix-community/nixvim/
-[fcitx5]: https://fcitx-im.org/
-[wofi]: https://hg.sr.ht/~scoopta/wofi
-[zsh]: https://www.zsh.org/
-[ohmyzsh]: https://ohmyz.sh/
-[ghostty]: https://ghostty.org/
+CC0 1.0. Take anything useful.
