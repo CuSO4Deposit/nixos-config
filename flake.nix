@@ -47,7 +47,7 @@
       inputs.nixpkgs.follows = "nixpkgs";
     };
     nur-cuso4d = {
-      url = "github:CuSO4Deposit/nur-packages";
+      url = "github:CuSO4Deposit/nur";
       inputs.nixpkgs.follows = "nixpkgs";
     };
     cpi = {

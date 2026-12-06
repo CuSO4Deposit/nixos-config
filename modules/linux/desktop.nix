@@ -85,6 +85,7 @@ in
         fcitx5-pinyin-moegirl
         fcitx5-tokyonight
         kdePackages.fcitx5-qt
+        inputs.nur-cuso4d.packages.${pkgs.stdenv.hostPlatform.system}.fcitx5-voice-input
       ];
       type = "fcitx5";
       fcitx5.waylandFrontend = true;

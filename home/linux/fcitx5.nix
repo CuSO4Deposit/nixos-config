@@ -15,10 +15,10 @@
       0=Shift_L
 
       [Hotkey/EnumerateGroupForwardKeys]
-      0=Super+space
+      0=F9
 
       [Hotkey/EnumerateGroupBackwardKeys]
-      0=Shift+Super+space
+      0=Shift+F9
 
       [Hotkey/ActivateKeys]
       0=Hangul_Hanja
@@ -79,8 +79,18 @@
       Name=mozc
       Layout=
 
+      [Groups/1]
+      Name=Voice
+      Default Layout=us
+      DefaultIM=voiceinput
+
+      [Groups/1/Items/0]
+      Name=voiceinput
+      Layout=
+
       [GroupOrder]
       0=Default
+      1=Voice
     '';
 
     "fcitx5/conf/classicui.conf".text = ''
