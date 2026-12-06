@@ -16,6 +16,7 @@
 
       "/home/cuso4d/.wakatime"
       "/home/cuso4d/.zsh_history"
+      "/home/cuso4d/.local/share/cuso4d"
     ];
 
     exclude = [
