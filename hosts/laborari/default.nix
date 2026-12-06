@@ -19,6 +19,7 @@
     ../../modules/linux/archive-firefox.nix
     ../../modules/linux/syncthing.nix
     ../hardware-configuration/laborari.nix
+    ./ke-code.nix
     ./nginx.nix
     ./terraria.nix
     ./terraria2.nix
@@ -63,6 +64,8 @@
     laborariAddress = "127.0.0.1";
     proximoAddress = "10.20.0.1";
   };
+
+  nightcord.ke-code.enable = true;
 
   nightcord.syncthing.deviceName = "nightcord-laborari";
 

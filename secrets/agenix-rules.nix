@@ -63,6 +63,7 @@ in
   "wastebin-url.age".publicKeys = laborari;
   "wastebin-auth.age".publicKeys = laborari;
   "wastebin.htpasswd.age".publicKeys = laborari;
+  "ke-code-nginx.conf.age".publicKeys = laborari;
 
   # lexikos only
   "wg-lexikos.conf.age".publicKeys = lexikos;
