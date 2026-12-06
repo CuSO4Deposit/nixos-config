@@ -9,7 +9,10 @@ let
   local = pkgs.stdenv.hostPlatform.isDarwin;
 in
 {
-  imports = [ ./feishu.nix ];
+  imports = [
+    ./feishu.nix
+    ./skills/matt-grilling
+  ];
 
   options.nightcord.agents.instructions = lib.mkOption {
     type = lib.types.path;
