@@ -69,6 +69,10 @@
   nightcord.syncthing.deviceName = "nightcord-laborari";
 
   age.secrets = {
+    "nix-access-tokens.conf" = {
+      file = ../../secrets/nix-access-tokens.conf.age;
+      owner = "cuso4d";
+    };
     "office-band.conf".file = ../../secrets/office-band.conf.age;
     "wg-laborari.conf".file = ../../secrets/wg-laborari.conf.age;
     "nix-cache-signing-key".file = ../../secrets/nix-cache-signing-key.age;
@@ -153,6 +157,9 @@
   };
   home-manager.users.cuso4d = {
     imports = [ ./home.nix ];
+    xdg.configFile."nix/nix.conf".text = ''
+      !include ${config.age.secrets."nix-access-tokens.conf".path}
+    '';
   };
 
   nightcord.rclone-minio.waitServices = [
