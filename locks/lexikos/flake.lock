@@ -429,11 +429,11 @@
         ]
       },
       "locked": {
-        "lastModified": 1796442876,
-        "narHash": "sha256-VjVgiw06w0p7noFCoSdJb61D+RtM8mHN+z3WCBzjlGA=",
+        "lastModified": 1796531898,
+        "narHash": "sha256-qbubcicmDsxsUVthUv5WFdfAdWdFfyQmlPjSkFQ4MZs=",
         "owner": "nix-community",
         "repo": "home-manager",
-        "rev": "40c962e04f1b4b9cc9d3c2cbffd353671569e064",
+        "rev": "f06f91ad43ac40f9919a32d671feff3777260870",
         "type": "github"
       },
       "original": {
@@ -450,11 +450,11 @@
         ]
       },
       "locked": {
-        "lastModified": 1796352728,
-        "narHash": "sha256-WCJhx2FSyKfD6WUafVV0uQdMSzxHh6deihCY1P5zvRg=",
+        "lastModified": 1796523853,
+        "narHash": "sha256-us7bWsz1Qd5gEaOZJKHCq27pdTbzyeg4hspXWum5Jhs=",
         "owner": "LnL7",
         "repo": "nix-darwin",
-        "rev": "577bc862f3874459327c8b4cdf40c276c7e3f496",
+        "rev": "63721512e2c96f940a270931d83ed79cc5e57497",
         "type": "github"
       },
       "original": {
@@ -830,11 +830,11 @@
         ]
       },
       "locked": {
-        "lastModified": 1796497161,
-        "narHash": "sha256-4wbgOs3kkpvZjAwhQnWSkOnBIMfsDP5OLIQgGQtguQU=",
+        "lastModified": 1796582718,
+        "narHash": "sha256-NFJIublXW47T+J2REweGINQ411i/XtnIbhXdKfEKn9Y=",
         "owner": "nix-community",
         "repo": "NUR",
-        "rev": "7e8b67ff453468593ddc710210bd8855abe525cd",
+        "rev": "e753aec1494c7384cfd6c77b5d4cf89abb2463ac",
         "type": "github"
       },
       "original": {
@@ -851,16 +851,16 @@
         "pre-commit-hooks": "pre-commit-hooks_3"
       },
       "locked": {
-        "lastModified": 1792465031,
-        "narHash": "sha256-yy58qDic9srTZZLhgu8RK3n5EzhOZdBkTJc7/8BFT/w=",
+        "lastModified": 1796562350,
+        "narHash": "sha256-Fe5DtMvBCpLM/6z5wwbV/WEcFVsk84yZ3y/dOPjF7Go=",
         "owner": "CuSO4Deposit",
-        "repo": "nur-packages",
-        "rev": "006c06b3149c06637238a0a44eda6de1adde6ea6",
+        "repo": "nur",
+        "rev": "7afb68e01a4d644814d28f904ee35c00475021b9",
         "type": "github"
       },
       "original": {
         "owner": "CuSO4Deposit",
-        "repo": "nur-packages",
+        "repo": "nur",
         "type": "github"
       }
     },
