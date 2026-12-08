@@ -64,7 +64,6 @@ in
   "wastebin-auth.age".publicKeys = laborari;
   "wastebin.htpasswd.age".publicKeys = laborari;
   "ke-code-nginx.conf.age".publicKeys = laborari;
-  "nix-access-tokens.conf.age".publicKeys = laborari;
 
   # lexikos only
   "wg-lexikos.conf.age".publicKeys = lexikos;
@@ -74,6 +73,7 @@ in
   "office-band.conf.age".publicKeys = laborari ++ lexikos;
   "office-vpn.ovpn.age".publicKeys = all;
   "office-vpn.auth.age".publicKeys = all;
+  "nix-access-tokens.conf.age".publicKeys = all;
   "rclone.conf.age".publicKeys = proximo ++ laborari ++ lexikos ++ racknerd;
   "restic-password.age".publicKeys = proximo ++ laborari ++ lexikos ++ racknerd;
   "ntfy-topic.age".publicKeys = proximo ++ laborari ++ lexikos ++ racknerd;

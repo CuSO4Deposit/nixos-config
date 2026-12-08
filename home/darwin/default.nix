@@ -5,6 +5,7 @@
 # paste / save, exactly like macOS expects.
 {
   pkgs,
+  darwinConfig,
   ...
 }:
 
@@ -25,6 +26,10 @@ in
   ];
 
   home.stateVersion = "24.11";
+
+  xdg.configFile."nix/nix.conf".text = ''
+    !include ${darwinConfig.age.secrets."nix-access-tokens.conf".path}
+  '';
 
   home.sessionVariables = common.envVars;
 

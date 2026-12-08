@@ -67,6 +67,11 @@ in
 
   age.identityPaths = [ "/Users/cuso4d/.ssh/id_ed25519" ];
 
+  age.secrets."nix-access-tokens.conf" = {
+    file = ../../secrets/nix-access-tokens.conf.age;
+    owner = "cuso4d";
+  };
+
   age.secrets."nixvim-minuet-deepseek-api-key" = {
     file = ../../secrets/nixvim-minuet-deepseek-api-key.age;
     mode = "0444";

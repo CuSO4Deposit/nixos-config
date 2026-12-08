@@ -226,6 +226,14 @@ in
     enable = true;
   };
 
+  systemd.tmpfiles.rules = [
+    "d /home/cuso4d/.config 0755 cuso4d users -"
+    "d /home/cuso4d/.config/nix 0755 cuso4d users -"
+    "f+ /home/cuso4d/.config/nix/nix.conf 0644 cuso4d users - !include ${
+      config.age.secrets."nix-access-tokens.conf".path
+    }"
+  ];
+
   systemd.services."wg-quick-wg0".path = [
     pkgs.gawk
     pkgs.coreutils

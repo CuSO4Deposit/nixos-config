@@ -2,6 +2,7 @@
   pkgs,
   agenix,
   inputs,
+  nixosConfig,
   ...
 }:
 let
@@ -11,6 +12,10 @@ in
 {
   home.homeDirectory = "/home/cuso4d";
   home.username = common.username;
+
+  xdg.configFile."nix/nix.conf".text = ''
+    !include ${nixosConfig.age.secrets."nix-access-tokens.conf".path}
+  '';
 
   home.packages = with pkgs; [
     # GUI

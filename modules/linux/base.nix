@@ -37,6 +37,11 @@ in
 
   environment.variables = common.envVars;
 
+  age.secrets."nix-access-tokens.conf" = {
+    file = ../../secrets/nix-access-tokens.conf.age;
+    owner = common.username;
+  };
+
   age.secrets."nixvim-minuet-deepseek-api-key" = {
     file = ../../secrets/nixvim-minuet-deepseek-api-key.age;
     mode = "0444";
