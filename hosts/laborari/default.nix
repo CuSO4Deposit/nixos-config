@@ -21,6 +21,7 @@
     ../hardware-configuration/laborari.nix
     ./ke-code.nix
     ./nginx.nix
+    ./mocktestdb-forward.nix
     ./terraria.nix
     ./terraria2.nix
     ./observable.nix
