@@ -197,7 +197,7 @@
   networking.networkmanager.enable = true;
   networking.proxy.httpProxy = config.nightcord.proxy;
   networking.proxy.httpsProxy = config.nightcord.proxy;
-  networking.proxy.noProxy = "127.0.0.1,localhost,.internal,mirrors.ustc.edu.cn,mirrors.tuna.tsinghua.edu.cn";
+  networking.proxy.noProxy = "127.0.0.1,localhost,.internal,mirrors.ustc.edu.cn,mirrors.tuna.tsinghua.edu.cn,api.deepseek.com";
   networking.wg-quick.interfaces.wg1.configFile = config.age.secrets."office-band.conf".path;
   networking.wg-quick.interfaces.wg2.configFile = config.age.secrets."wg-laborari.conf".path;
 
