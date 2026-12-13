@@ -66,7 +66,7 @@ let
   gptWrapper = pkgs.writeShellScriptBin "codex-gpt" ''
     exec ${pkgs.codex}/bin/codex \
       -c 'model_provider="${gptProvider}"' \
-      -c 'model="gpt-6-astra"' \
+      -c 'model="gpt-6.3-astra"' \
       -c 'model_catalog_json="${home}/.codex/gpt-models.json"' \
       "$@"
   '';

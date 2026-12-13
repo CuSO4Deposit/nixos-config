@@ -1,9 +1,9 @@
 {
   models: [
     .models[]
-    | select(.slug == "gpt-6-astra" or .slug == "gpt-6.1-sol")
+    | select(.slug == "gpt-6.3-astra" or .slug == "gpt-6.1-sol")
     | .default_reasoning_level = (
-        if .slug == "gpt-6-astra" then "high" else "xhigh" end
+        if .slug == "gpt-6.3-astra" then "high" else "xhigh" end
       )
   ]
 }
