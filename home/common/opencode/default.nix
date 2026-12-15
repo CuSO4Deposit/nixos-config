@@ -17,25 +17,32 @@ in
   };
 
   config = {
-    xdg.configFile."opencode/tui.json".text = builtins.toJSON {
-      "$schema" = "https://opencode.ai/tui.json";
-      theme = "tokyonight";
-      leader_timeout = 2000;
+    xdg.configFile."opencode/cli.json".text = builtins.toJSON {
+      "$schema" = "https://opencode.ai/v2/cli.json";
+      theme = {
+        name = "tokyonight";
+        mode = "dark";
+      };
       keybinds = {
         leader = "ctrl+x";
-        command_list = "ctrl+p";
-        editor_open = "ctrl+g";
-        messages_first = "none";
-        messages_last = "ctrl+alt+g";
+        "app.exit" = "ctrl+c,<leader>q";
+        "command.palette.show" = "ctrl+p";
+        "prompt.editor" = "ctrl+g";
+        "session.first" = "none";
+        "session.last" = "ctrl+alt+g";
+        "session.half.page.up" = "ctrl+u";
+        "session.half.page.down" = "ctrl+d";
+        "input.delete.to.line.start" = "none";
+        "input.delete" = "delete,shift+delete";
+        "session.delete" = "<leader>d";
+        "queued_prompt.delete" = "<leader>d";
       };
-      scroll_speed = 3;
-      scroll_acceleration = {
-        enabled = false;
+      leader.timeout = 2000;
+      scroll = {
+        speed = 3;
+        acceleration = false;
       };
-      diff_style = "auto";
-      mouse = true;
       attention = {
-        enabled = true;
         notifications = true;
         sound = true;
         volume = 0.4;
@@ -44,6 +51,14 @@ in
           error = "./sounds/error.mp3";
         };
       };
+      diffs.wrap = "word";
+      session = {
+        sidebar = "auto";
+        scrollbar = false;
+        thinking = "show";
+      };
+      animations = true;
+      mouse = true;
     };
 
     xdg.configFile."opencode/opencode.jsonc".text = builtins.toJSON (

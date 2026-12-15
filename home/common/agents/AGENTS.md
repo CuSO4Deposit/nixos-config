@@ -37,6 +37,11 @@
 - Reference a name, not a position. Text outlives the code it describes,
   so cite a selector, function, class, pref or flag name; name a file without a
   line, and avoid positional phrasing ("the rule above X").
+- Use descriptive, self-explanatory names. Never invent opaque identifiers
+  (e.g. `T1`, `K2`, `F3`) as shorthand for concepts, requirements, metrics,
+  or decisions. Use the same meaningful name throughout code, documentation,
+  tables, and cross-references. If a reader needs a lookup table to understand
+  what a name refers to, choose a better name.
 
 ## Searching
 

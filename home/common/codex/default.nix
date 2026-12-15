@@ -40,6 +40,10 @@ let
         "git-branch"
         "context-used"
       ];
+      keymap.pager = {
+        half_page_up = "ctrl-u";
+        half_page_down = "ctrl-d";
+      };
     };
 
     model_providers.${gptProvider} = {
