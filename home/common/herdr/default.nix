@@ -22,16 +22,14 @@ let
       "alt-shift-8" = "space.select:8";
       "alt-shift-9" = "space.select:9";
 
-      "alt-h" = "pane.go:left";
-      "alt-j" = "pane.go:down";
-      "alt-k" = "pane.go:up";
-      "alt-l" = "pane.go:right";
+      "alt-h" = "tab.prev";
+      "alt-l" = "tab.next";
+      "alt-j" = "agent.next";
+      "alt-k" = "agent.prev";
       "alt-left" = "tab.prev";
       "alt-right" = "tab.next";
-      "alt-shift-h" = "pane.swap:left";
-      "alt-shift-j" = "pane.swap:down";
-      "alt-shift-k" = "pane.swap:up";
-      "alt-shift-l" = "pane.swap:right";
+      "alt-shift-j" = "space.next";
+      "alt-shift-k" = "space.prev";
 
       "alt-[" = "tab.prev";
       "alt-]" = "tab.next";
@@ -139,19 +137,14 @@ in
         prompt_new_tab_name = true
 
         [keys]
-        focus_pane_left = ["prefix+h", "alt+h"]
-        focus_pane_down = ["prefix+j", "alt+j"]
-        focus_pane_up = ["prefix+k", "alt+k"]
-        focus_pane_right = ["prefix+l", "alt+l"]
-
-        previous_tab = ["prefix+p", "alt+left"]
-        next_tab = ["prefix+n", "alt+right"]
+        previous_tab = ["prefix+p", "alt+left", "alt+h"]
+        next_tab = ["prefix+n", "alt+right", "alt+l"]
         switch_tab = "alt+1..9"
 
-        previous_agent = "alt+up"
-        next_agent = "alt+down"
-        previous_workspace = "alt+shift+up"
-        next_workspace = "alt+shift+down"
+        previous_agent = ["alt+up", "alt+k"]
+        next_agent = ["alt+down", "alt+j"]
+        previous_workspace = ["alt+shift+up", "alt+shift+k"]
+        next_workspace = ["alt+shift+down", "alt+shift+j"]
         switch_workspace = "alt+shift+1..9"
         workspace_picker = ["prefix+w", "ctrl+alt+w"]
         goto = ["prefix+g", "ctrl+alt+g"]
