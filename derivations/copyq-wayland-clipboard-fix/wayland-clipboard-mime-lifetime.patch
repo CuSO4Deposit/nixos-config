@@ -1,0 +1,25 @@
+Remove event processing during clipboard reads
+
+ClipboardDataGuard::mimeData() pumped the event loop after 100 ms while
+the QMimeData returned by the Wayland clipboard backend was still used.
+KF6's KGuiAddons destroys/releases that QMimeData on the next event loop
+iteration, so a slow clipboard read could touch a destroyed offer and
+crash (SIGSEGV in DataControlOffer::retrieveData).
+
+Backport of upstream commit 73b9fe63a43a ("Fix Wayland clipboard MIME
+data lifetime during slow reads", PR #3742).
+
+--- a/src/common/clipboarddataguard.cpp
++++ b/src/common/clipboarddataguard.cpp
+@@ -365,11 +365,5 @@
+     if (isExpired())
+         return dummyMimeData();
+ 
+-    if (m_timerExpire.elapsed() > 100) {
+-        QCoreApplication::processEvents();
+-        if (isExpired())
+-            return dummyMimeData();
+-    }
+-
+     return m_data;
+ }

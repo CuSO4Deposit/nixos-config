@@ -8,6 +8,7 @@
 let
   common = import ../../lib/common.nix;
   wemeet-wayland = pkgs.callPackage ../../derivations/wemeet-wayland { inherit inputs; };
+  copyq-wayland-clipboard-fix = pkgs.callPackage ../../derivations/copyq-wayland-clipboard-fix { };
 in
 {
   home.homeDirectory = "/home/cuso4d";
@@ -93,6 +94,9 @@ in
   services.copyq = {
     enable = true;
     forceXWayland = false;
+    # Remove together with derivations/copyq-wayland-clipboard-fix once
+    # CopyQ includes upstream commit 73b9fe63 (after 17.0.0).
+    package = copyq-wayland-clipboard-fix;
   };
 
   # This value determines the Home Manager release that your configuration is
