@@ -217,8 +217,11 @@ in
         (mkBind "SUPER + SHIFT + 9" (dispatch ''window.move({ workspace = "9" })''))
         (mkBind "SUPER + SHIFT + 0" (dispatch ''window.move({ workspace = "10" })''))
 
-        (mkBind "SUPER + minus" (dispatch ''workspace.toggle_special("scratch")''))
-        (mkBind "SUPER + SHIFT + minus" (dispatch ''window.move({ workspace = "special:scratch" })''))
+        (mkBind "SUPER + minus" (dispatch ''focus({ workspace = "e-1" })''))
+        (mkBind "SUPER + equal" (dispatch ''focus({ workspace = "e+1" })''))
+        (mkBind "SUPER + plus" (dispatch ''focus({ workspace = "e+1" })''))
+        (mkBind "SUPER + grave" (dispatch ''workspace.toggle_special("scratch")''))
+        (mkBind "SUPER + SHIFT + grave" (dispatch ''window.move({ workspace = "special:scratch" })''))
 
         (mkBind "SUPER + mouse_down" (dispatch ''focus({ workspace = "e+1" })''))
         (mkBind "SUPER + mouse_up" (dispatch ''focus({ workspace = "e-1" })''))

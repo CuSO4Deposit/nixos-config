@@ -244,6 +244,10 @@ in
           "disk"
           "battery"
         ];
+        "hyprland/workspaces" = {
+          show-special = true;
+          special-visible-only = true;
+        };
         "custom/window-label" = {
           exec = "${window-label}/bin/window-label bar";
           return-type = "json";
