@@ -44,6 +44,17 @@ let
         half_page_up = "ctrl-u";
         half_page_down = "ctrl-d";
       };
+      keymap.chat = {
+        scroll_up = "ctrl-u";
+        scroll_down = "ctrl-d";
+      };
+      keymap.editor = {
+        kill_line_start = [ ];
+        delete_forward = [
+          "delete"
+          "shift-delete"
+        ];
+      };
     };
 
     model_providers.${gptProvider} = {
