@@ -22,6 +22,7 @@
     ll = "eza -l --icons=auto --group-directories-first";
     ls = "eza --icons=auto --group-directories-first";
     lt = "eza --tree --level=2 --icons=auto --group-directories-first";
+    o = "xdg-open";
     n = "nvim";
     nf = "nf"; # nf for nix flake, shell function to use my flake
     qa = "mkdir -p /tmp/agent && opencode --auto /tmp/agent";
