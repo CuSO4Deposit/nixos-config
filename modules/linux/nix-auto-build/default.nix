@@ -200,7 +200,7 @@ in
     };
     cachePath = lib.mkOption {
       type = lib.types.str;
-      default = "/mnt/minio/nix-cache";
+      default = "/mnt/rustfs-cache";
     };
     statusDir = lib.mkOption {
       type = lib.types.str;

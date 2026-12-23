@@ -15,7 +15,7 @@ The NixOS desktops and the server come from `mkDesktop` and `mkServer` in
 generation copied over SSH (`just switch-hm`), and the Mac uses nix-darwin.
 Each host's last-applied `flake.lock` is kept under `locks/<host>/`.
 
-The server also runs an Attic binary cache on S3/MinIO for the LAN. On the
+The server also runs an Attic binary cache on S3/RustFS for the LAN. On the
 client, [`internal-cache.nix`](./modules/linux/internal-cache.nix) shortens
 substituter timeouts and falls back to public mirrors.
 

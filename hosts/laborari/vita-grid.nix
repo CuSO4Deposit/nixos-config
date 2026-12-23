@@ -91,7 +91,7 @@ let
         index = 11;
       }
       {
-        name = "laborari:rclone-minio-mount";
+        name = "laborari:rclone-rustfs-mount";
         index = 12;
       }
       {
@@ -181,9 +181,9 @@ in
             target = "syncthing.service";
           }
           {
-            name = "rclone-minio-mount";
+            name = "rclone-rustfs-mount";
             kind = "systemd-active";
-            target = "rclone-minio-mount.service";
+            target = "rclone-rustfs-mount.service";
           }
           {
             name = "atticd";

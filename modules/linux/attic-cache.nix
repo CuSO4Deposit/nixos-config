@@ -1,12 +1,54 @@
 {
   config,
   lib,
+  pkgs,
   ...
 }:
 let
   cfg = config.nightcord.attic-cache;
 
   s3Upstream = lib.removeSuffix "/" cfg.s3Upstream;
+
+  bucketFromEnv = cfg.bucketEnv != null;
+  bucketPlaceholder = "rustfs-bucket-placeholder";
+  bucketSetting = if bucketFromEnv then bucketPlaceholder else cfg.bucket;
+
+  atticSettings = {
+    listen = "127.0.0.1:${toString cfg.listenPort}";
+    "allowed-hosts" = [ cfg.hostName ];
+    "api-endpoint" = "http://${cfg.hostName}/";
+    database.url = "sqlite:///var/lib/atticd/server.db?mode=rwc";
+    storage = {
+      type = "s3";
+      region = cfg.region;
+      bucket = bucketSetting;
+      endpoint = s3Upstream;
+    };
+    chunking = {
+      "nar-size-threshold" = 16384;
+      "min-size" = 16384;
+      "avg-size" = 65536;
+      "max-size" = 262144;
+    };
+    compression = {
+      type = "zstd";
+      level = 8;
+    };
+    "garbage-collection" = {
+      interval = "12 hours";
+      "default-retention-period" = cfg.retentionPeriod;
+    };
+  };
+
+  atticTemplate = (pkgs.formats.toml { }).generate "atticd-template.toml" atticSettings;
+
+  atticExecStart = pkgs.writeShellScript "atticd-with-runtime-bucket" ''
+    set -euo pipefail
+    : "''${${cfg.bucketEnv}:?}"
+    config="''${RUNTIME_DIRECTORY}/server.toml"
+    ${pkgs.gnused}/bin/sed "s|${bucketPlaceholder}|''${${cfg.bucketEnv}}|g" ${atticTemplate} > "$config"
+    exec ${lib.getExe config.services.atticd.package} -f "$config" --mode ${config.services.atticd.mode}
+  '';
 in
 {
   options.nightcord.attic-cache = {
@@ -24,6 +66,12 @@ in
       description = "S3 bucket holding the chunk and NAR stores.";
     };
 
+    bucketEnv = lib.mkOption {
+      type = lib.types.nullOr lib.types.str;
+      default = null;
+      description = "Environment variable holding the S3 bucket name; overrides bucket at runtime.";
+    };
+
     region = lib.mkOption {
       type = lib.types.str;
       default = "us-east-1";
@@ -31,7 +79,7 @@ in
 
     s3Upstream = lib.mkOption {
       type = lib.types.str;
-      description = "Real S3 endpoint that nginx proxies to (e.g. the MinIO server).";
+      description = "Real S3 endpoint that nginx proxies to (e.g. the RustFS server).";
     };
 
     s3Host = lib.mkOption {
@@ -72,8 +120,17 @@ in
     environmentFile = lib.mkOption {
       type = lib.types.path;
       description = ''
-        EnvironmentFile with ATTIC_SERVER_TOKEN_RS256_SECRET_BASE64 and the
-        S3 credentials. Not a store path, so point it at an agenix secret.
+        EnvironmentFile with ATTIC_SERVER_TOKEN_RS256_SECRET_BASE64. Not a
+        store path, so point it at an agenix secret.
+      '';
+    };
+
+    extraEnvironmentFiles = lib.mkOption {
+      type = lib.types.listOf lib.types.path;
+      default = [ ];
+      description = ''
+        Additional EnvironmentFiles loaded into atticd, e.g. for the S3
+        credentials and the bucket name. Point them at agenix secrets.
       '';
     };
   };
@@ -82,38 +139,20 @@ in
     services.atticd = {
       enable = true;
       environmentFile = cfg.environmentFile;
-      settings = {
-        listen = "127.0.0.1:${toString cfg.listenPort}";
-        "allowed-hosts" = [ cfg.hostName ];
-        "api-endpoint" = "http://${cfg.hostName}/";
-        database.url = "sqlite:///var/lib/atticd/server.db?mode=rwc";
-        storage = {
-          type = "s3";
-          region = cfg.region;
-          bucket = cfg.bucket;
-          endpoint = s3Upstream;
-        };
-        chunking = {
-          "nar-size-threshold" = 16384;
-          "min-size" = 16384;
-          "avg-size" = 65536;
-          "max-size" = 262144;
-        };
-        compression = {
-          type = "zstd";
-          level = 8;
-        };
-        "garbage-collection" = {
-          interval = "12 hours";
-          "default-retention-period" = cfg.retentionPeriod;
-        };
-      };
+      settings = atticSettings;
     };
 
     # The chunk store is reachable only over the office tunnel.
     systemd.services.atticd = {
       wants = [ "wg-quick-wg0.service" ];
       after = [ "wg-quick-wg0.service" ];
+      serviceConfig = {
+        EnvironmentFile = lib.mkForce ([ cfg.environmentFile ] ++ cfg.extraEnvironmentFiles);
+      }
+      // lib.optionalAttrs bucketFromEnv {
+        RuntimeDirectory = "atticd";
+        ExecStart = lib.mkForce atticExecStart;
+      };
     };
 
     services.nginx.enable = lib.mkDefault true;
@@ -146,7 +185,7 @@ in
         resolver ${cfg.resolver} valid=30s ipv6=off;
         set $s3_upstream '${s3Upstream}';
 
-        location /${cfg.bucket}/ {
+        location ${if bucketFromEnv then "~ ^/[^/]+/" else "/${cfg.bucket}/"} {
           limit_except GET {
             deny all;
           }

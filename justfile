@@ -93,7 +93,7 @@ test-remote-cached host="proximo":
   nixos-rebuild test --flake .#nightcord-{{host}} --sudo --ask-sudo-password --target-host {{host}} --no-update-lock-file --no-write-lock-file
 
 # Rebuild without consulting the internal binary cache. Use when the cache is
-# unreachable (dead office tunnel / hung MinIO mount): a stalled substituter
+# unreachable (dead office tunnel / hung RustFS mount): a stalled substituter
 # otherwise costs a per-narinfo timeout and the build appears to hang. Pins the
 # lock to locks/<host> so no input is refetched. `substituters` must be set
 # explicitly rather than clearing `extra-substituters`, which nix ignores here.

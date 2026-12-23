@@ -8,7 +8,7 @@
   imports = [
     ../../modules/linux/desktop.nix
     ../../modules/linux/internal-dns.nix
-    ../../modules/linux/minio-mount.nix
+    ../../modules/linux/rustfs-mount.nix
     ../../modules/linux/rclone-webdav-mount.nix
     ../../modules/linux/restic-backup.nix
     ../../modules/linux/attic-cache.nix
@@ -108,7 +108,7 @@
 
   nightcord.nix-auto-build = {
     enable = true;
-    cachePath = "/mnt/minio/nix-cache-54168";
+    cachePath = "/mnt/rustfs-cache";
     cachePublicKey = "nix-cache.laborari:wPKpQRXxNF7jBk6A1vn26ObhXAEWN8jF0QCTkdT+qe0=";
     pushCache = "nightcord";
     pushEndpoint = "http://${config.nightcord.attic-cache.hostName}/";
@@ -117,10 +117,14 @@
 
   nightcord.attic-cache = {
     enable = true;
-    bucket = "attic-54168";
-    s3Upstream = "https://s3.kclab.cloud";
-    s3Host = "s3.kclab.cloud";
+    bucketEnv = "RUSTFS_ATTIC_BUCKET";
+    s3Upstream = "https://oss.kclab.cloud";
+    s3Host = "oss.kclab.cloud";
     environmentFile = config.age.secrets."attic-env".path;
+    extraEnvironmentFiles = [
+      config.age.secrets."rustfs-credentials".path
+      config.age.secrets."rustfs-buckets".path
+    ];
   };
 
   systemd.services.nix-auto-build = {
@@ -163,13 +167,16 @@
     imports = [ ./home.nix ];
   };
 
-  nightcord.rclone-minio.waitServices = [
+  nightcord.rclone-rustfs.waitServices = [
     "wg-quick-wg0.service"
   ];
 
-  nightcord.rclone-minio.http = {
+  nightcord.rclone-rustfs.linkPath = "/mnt/rustfs-cache";
+  nightcord.rclone-rustfs.linkEnv = "RUSTFS_NIX_CACHE_BUCKET";
+
+  nightcord.rclone-rustfs.http = {
     enable = true;
-    remotePath = "file-54168";
+    remotePathEnv = "RUSTFS_FILE_BUCKET";
   };
 
   nightcord.rclone-webdav = {
