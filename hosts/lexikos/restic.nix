@@ -1,4 +1,4 @@
-{ ... }:
+{ config, ... }:
 {
   nightcord.restic-backup = {
     enable = true;
@@ -10,6 +10,7 @@
       "/home/cuso4d/.local/share/Terraria"
       "/home/cuso4d/.local/share/Steam/userdata/1113845821/105600"
       "/home/cuso4d/.local/share/hmcl"
+      config.nightcord.deja-vu.archiveDir
     ];
     exclude = [
       # GitHub-hosted; the ghorg mirror already carries it.

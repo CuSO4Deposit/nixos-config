@@ -13,6 +13,7 @@
     ../../modules/linux/restic-backup.nix
     ../../modules/linux/archive.nix
     ../../modules/linux/archive-firefox.nix
+    ../../modules/linux/deja-vu.nix
     ../../modules/linux/syncthing.nix
     ../hardware-configuration/lexikos.nix
     ./v2raya-lan-proxy.nix

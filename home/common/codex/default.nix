@@ -25,6 +25,13 @@ let
     ${bundledModels} > "$TMPDIR/bundled.json"
     ${pkgs.jq}/bin/jq -f ${./gpt-catalog.jq} "$TMPDIR/bundled.json" > $out
   '';
+  mcpServers =
+    lib.optionalAttrs (cfg.serperMcp != null) {
+      serper.command = cfg.serperMcp;
+    }
+    // lib.optionalAttrs (cfg.dejaMcp != null) {
+      deja.command = cfg.dejaMcp;
+    };
   settings = {
     model = "deepseek-flash";
     model_provider = deepseekProvider;
@@ -64,8 +71,8 @@ let
       multi_agent_v2 = true;
     };
   }
-  // lib.optionalAttrs (cfg.serperMcp != null) {
-    mcp_servers.serper.command = cfg.serperMcp;
+  // lib.optionalAttrs (mcpServers != { }) {
+    inherit mcpServers;
   };
   gptWrapper = pkgs.writeShellScriptBin "codex-gpt" ''
     exec ${pkgs.codex}/bin/codex \
@@ -80,6 +87,12 @@ in
     type = lib.types.nullOr lib.types.str;
     default = null;
     description = "Path to the serper MCP binary, set by hosts that provision the API key.";
+  };
+
+  options.nightcord.codex.dejaMcp = lib.mkOption {
+    type = lib.types.nullOr lib.types.str;
+    default = null;
+    description = "Path to the deja MCP binary, set by hosts that provision deja-vu.";
   };
 
   config = {

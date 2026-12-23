@@ -7,6 +7,13 @@
 
 let
   cfg = config.nightcord.opencode;
+  mcpCommands =
+    lib.optionalAttrs (cfg.serperMcp != null) {
+      serper = [ cfg.serperMcp ];
+    }
+    // lib.optionalAttrs (cfg.dejaMcp != null) {
+      deja = [ cfg.dejaMcp ];
+    };
 in
 
 {
@@ -14,6 +21,12 @@ in
     type = lib.types.nullOr lib.types.str;
     default = null;
     description = "Path to the serper MCP binary, set by hosts that provision the API key.";
+  };
+
+  options.nightcord.opencode.dejaMcp = lib.mkOption {
+    type = lib.types.nullOr lib.types.str;
+    default = null;
+    description = "Path to the deja MCP binary, set by hosts that provision deja-vu.";
   };
 
   config = {
@@ -95,11 +108,11 @@ in
           };
         };
       }
-      // lib.optionalAttrs (cfg.serperMcp != null) {
-        mcp.serper = {
+      // lib.optionalAttrs (mcpCommands != { }) {
+        mcp = lib.mapAttrs (_: command: {
           type = "local";
-          command = [ cfg.serperMcp ];
-        };
+          inherit command;
+        }) mcpCommands;
       }
     );
 

@@ -17,6 +17,7 @@
     ../../modules/linux/server.nix
     ../../modules/linux/archive.nix
     ../../modules/linux/archive-firefox.nix
+    ../../modules/linux/deja-vu.nix
     ../../modules/linux/syncthing.nix
     ../hardware-configuration/laborari.nix
     ./ke-code.nix
