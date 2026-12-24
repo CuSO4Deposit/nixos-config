@@ -2,6 +2,7 @@
   description = "A NixOS Configuration Flake Wrapper";
 
   inputs = {
+    self.submodules = true;
     flake-parts.url = "github:hercules-ci/flake-parts";
     agenix = {
       url = "github:ryantm/agenix";
