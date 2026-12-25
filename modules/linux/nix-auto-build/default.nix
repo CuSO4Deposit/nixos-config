@@ -115,6 +115,7 @@ let
     trap cleanup EXIT
 
     cd "$WORKTREE"
+    git -c safe.directory='*' submodule update --init --recursive
 
     # Update flake inputs
     nix flake update --accept-flake-config 2>&1 || true
