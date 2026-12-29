@@ -29,6 +29,7 @@ in
     keepassxc
     localsend
     logseq
+    obs-studio
     # QQ's bundled avsdk/librtmp.so still links libnettle.so.8/libhogweed.so.6,
     # while nixpkgs defaults to nettle 4. Drop once QQ or nixpkgs ships a
     # build using nettle 4's ABI.
@@ -70,12 +71,6 @@ in
   ];
 
   programs.home-manager.enable = true;
-  programs.obs-studio = {
-    enable = true;
-    package = pkgs.obs-studio.override {
-      cudaSupport = true;
-    };
-  };
   programs.zathura = {
     enable = true;
     mappings = {
