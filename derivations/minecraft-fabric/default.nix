@@ -45,8 +45,8 @@ let
     hash = "sha256-SWn1GX6+2vaBzJE+QljIvRfMuYAp21KinptI6Zgmei0=";
   };
   numenFabric = pkgs.fetchurl {
-    url = "https://github.com/CuSO4Deposit/minecraft-numen/releases/download/v0.1.4.2-26.3/numen-fabric-26.3-0.1.4.2.jar";
-    hash = "sha256-79WltsjgST2/uiN27vMd/BnRT87/djsS3lEKI3k/MgA=";
+    url = "https://github.com/CuSO4Deposit/minecraft-numen/releases/download/v0.1.4.2%2Bunofficial.cuso4deposit-26.3/numen-fabric-26.3-0.1.4.2%2Bunofficial.cuso4deposit.jar";
+    hash = "sha256-2ELHIxyYWeWZOW2imxSD8yPHVDQ8jh4aDhZ09kI/2qc=";
   };
   easyAuth = pkgs.fetchurl {
     url = "https://cdn.modrinth.com/data/aZj58GfX/versions/Qd0CWVQP/easyauth-mc26.3-3.4.4.jar";
