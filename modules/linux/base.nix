@@ -158,6 +158,11 @@ in
 
   users.defaultUserShell = pkgs.zsh;
 
+  programs.nh = {
+    enable = true;
+    flake = "${config.users.users.${common.username}.home}/.nixos";
+  };
+
   programs.direnv = {
     enable = true;
     loadInNixShell = true;

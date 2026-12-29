@@ -58,6 +58,11 @@ in
     ];
   };
 
+  programs.nh = {
+    enable = true;
+    flake = "${config.home.homeDirectory}/.nixos";
+  };
+
   xdg.configFile."nix/nix.conf".text = ''
     experimental-features = nix-command flakes
   '';

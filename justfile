@@ -4,7 +4,7 @@ default:
 
 # Switch the current host, snapshot flake.lock to locks/<host>, and commit.
 switch:
-  nixos-rebuild switch --flake .#$(hostname) --sudo
+  nh os switch .
   mkdir -p locks
   cp flake.lock locks/$(hostname | cut -d'-' -f2)/flake.lock
   git add .
@@ -13,8 +13,9 @@ switch:
 # Activate the current host for this boot only; does not commit.
 test:
   git add .
-  nixos-rebuild test --flake .#$(hostname) --sudo
+  nh os test .
 
+# nh darwin switch -H nightcord-neo .
 # Switch `neo` with darwin-rebuild, reload AeroSpace, snapshot the lock, and commit.
 switch-mac:
   sudo darwin-rebuild switch --flake .#nightcord-neo
@@ -24,14 +25,17 @@ switch-mac:
   git add .
   git commit -v
 
+# nh darwin build -H nightcord-neo -o result .
 # Build `neo` without activating it.
 test-mac:
   darwin-rebuild build --flake .#nightcord-neo
 
+# nh os build --max-jobs 1 -o result .
 # Build the current host with --max-jobs 1.
 build-runner-1:
   nixos-rebuild build --flake .#$(hostname) --sudo --max-jobs 1
 
+# nh os switch -H nightcord-{{host}} --target-host {{host}} .
 # Switch another NixOS host over ssh (default `proximo`), snapshot the lock, and commit.
 switch-remote host="proximo":
   nixos-rebuild switch --flake .#nightcord-{{host}} --sudo --ask-sudo-password --target-host {{host}}
@@ -40,6 +44,7 @@ switch-remote host="proximo":
   git add .
   git commit -v
 
+# nh os test -H nightcord-{{host}} --target-host {{host}} .
 # Activate another NixOS host over ssh for this boot only (default `proximo`).
 test-remote host="proximo":
     git add .
@@ -47,6 +52,11 @@ test-remote host="proximo":
 
 # The target needs only Nix; the home-manager CLI is not required.
 
+# Replace only the local build. Keep nix copy and remote activation.
+# build_dir=$(mktemp -d)
+# trap 'rm -rf "$build_dir"' EXIT
+# nh home build -c 'CuSO4D@{{host}}' -o "$build_dir/result" .
+# p=$(readlink -f "$build_dir/result")
 # Build, copy over ssh, and activate a standalone home-manager generation on a non-NixOS host (default `racknerd`); commits.
 switch-hm host="racknerd":
   #!/usr/bin/env bash
@@ -60,22 +70,13 @@ switch-hm host="racknerd":
   git add .
   git commit -v
 
-# Switch the current host reusing the lock built by the internal cache; commits.
-switch-cached:
-  cp /var/lib/nix-auto-build/flake.lock flake.lock
-  git add flake.lock
-  nixos-rebuild switch --flake .#$(hostname) --sudo --no-update-lock-file --no-write-lock-file
-  mkdir -p locks
-  cp flake.lock locks/$(hostname | cut -d'-' -f2)/flake.lock
-  git add -A flake.lock locks/$(hostname | cut -d'-' -f2)
-  git commit -v
-
 # Test the current host against the internal cache's lock.
 test-cached:
   cp /var/lib/nix-auto-build/flake.lock flake.lock
   git add flake.lock
-  nixos-rebuild test --flake .#$(hostname) --sudo --no-update-lock-file --no-write-lock-file
+  nh os test --no-update-lock-file --no-write-lock-file .
 
+# nh os switch -H nightcord-{{host}} --target-host {{host}} --no-update-lock-file --no-write-lock-file .
 # Switch a remote NixOS host reusing the internal cache's lock (default `proximo`); commits.
 switch-remote-cached host="proximo":
   cp /var/lib/nix-auto-build/flake.lock flake.lock
@@ -86,6 +87,7 @@ switch-remote-cached host="proximo":
   git add -A flake.lock locks/{{host}}
   git commit -v
 
+# nh os test -H nightcord-{{host}} --target-host {{host}} --no-update-lock-file --no-write-lock-file .
 # Test a remote NixOS host against the internal cache's lock (default `proximo`).
 test-remote-cached host="proximo":
   cp /var/lib/nix-auto-build/flake.lock flake.lock
@@ -99,12 +101,14 @@ test-remote-cached host="proximo":
 # explicitly rather than clearing `extra-substituters`, which nix ignores here.
 NOCACHE_OPTS := "--option substituters 'https://mirrors.ustc.edu.cn/nix-channels/store https://mirrors.tuna.tsinghua.edu.cn/nix-channels/store' --option extra-substituters ''"
 
+# nh os test --no-update-lock-file --no-write-lock-file {{NOCACHE_OPTS}} .
 # Test the current host without the internal cache, using locks/<host>.
 test-nocache:
   cp locks/$(hostname | cut -d'-' -f2)/flake.lock flake.lock
   git add flake.lock
   nixos-rebuild test --flake .#$(hostname) --sudo --no-update-lock-file --no-write-lock-file {{NOCACHE_OPTS}}
 
+# nh os switch --no-update-lock-file --no-write-lock-file {{NOCACHE_OPTS}} .
 # Switch the current host without the internal cache, using locks/<host>; commits.
 switch-nocache:
   cp locks/$(hostname | cut -d'-' -f2)/flake.lock flake.lock
@@ -118,7 +122,6 @@ alias tm := test-mac
 alias br1 := build-runner-1
 alias sr := switch-remote
 alias tr := test-remote
-alias sc := switch-cached
 alias tc := test-cached
 alias src := switch-remote-cached
 alias trc := test-remote-cached

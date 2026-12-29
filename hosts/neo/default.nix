@@ -19,6 +19,11 @@ in
   system.stateVersion = 6;
   system.primaryUser = "cuso4d";
 
+  programs.nh = {
+    enable = true;
+    flake = "${config.users.users.${config.system.primaryUser}.home}/.nixos";
+  };
+
   time.timeZone = "GMT";
 
   networking.hostName = "nightcord-neo";
