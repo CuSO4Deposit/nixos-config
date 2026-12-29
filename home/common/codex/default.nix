@@ -25,7 +25,7 @@ let
     ${bundledModels} > "$TMPDIR/bundled.json"
     ${pkgs.jq}/bin/jq -f ${./gpt-catalog.jq} "$TMPDIR/bundled.json" > $out
   '';
-  mcpServers =
+  mcp_servers =
     lib.optionalAttrs (cfg.serperMcp != null) {
       serper.command = cfg.serperMcp;
     }
@@ -71,8 +71,8 @@ let
       multi_agent_v2 = true;
     };
   }
-  // lib.optionalAttrs (mcpServers != { }) {
-    inherit mcpServers;
+  // lib.optionalAttrs (mcp_servers != { }) {
+    inherit mcp_servers;
   };
   gptWrapper = pkgs.writeShellScriptBin "codex-gpt" ''
     exec ${pkgs.codex}/bin/codex \
