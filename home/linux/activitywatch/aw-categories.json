@@ -1,0 +1,129 @@
+{
+  "id": "default",
+  "categories": [
+    {
+      "name": ["Work"],
+      "rule": { "type": "none" },
+      "data": { "color": "#4ADE80" }
+    },
+    {
+      "name": ["Work", "Programming"],
+      "rule": {
+        "type": "regex",
+        "regex": "com\\.mitchellh\\.ghostty|^herdr-app$|^Herdr$|OpenCode|Nvim|nvim|ghostty|tmux|GitHub|GitLab|Gitea|Stack|Agda|PLFA|Programming|DeepSeek|VSCode|IntelliJ|PyCharm|WebStorm|JetBrains|^code$|^org\\.gnome\\.Console$",
+        "ignore_case": true
+      }
+    },
+    {
+      "name": ["Work", "Notes"],
+      "rule": {
+        "type": "regex",
+        "regex": "^Logseq$|^All pages$|\\[\\[ZZ/",
+        "ignore_case": true
+      }
+    },
+    {
+      "name": ["Work", "Meetings"],
+      "rule": {
+        "type": "regex",
+        "regex": "^wemeetapp$|^Meeting$|Feishu Meetings|会议",
+        "ignore_case": true
+      }
+    },
+    {
+      "name": ["Work", "Reading"],
+      "rule": {
+        "type": "regex",
+        "regex": "^org\\.pwmt\\.zathura$|zathura|^org\\.gnome\\.TextEditor$|TextEditor|libreoffice|^evince$|^okular$|^Acrobat|Anthropic|arxiv|论文",
+        "ignore_case": true
+      }
+    },
+    {
+      "name": ["Work", "Image"],
+      "rule": {
+        "type": "regex",
+        "regex": "gimp|Inkscape|krita|Photoshop|Illustrator",
+        "ignore_case": true
+      }
+    },
+    {
+      "name": ["Work", "Comms"],
+      "rule": {
+        "type": "regex",
+        "regex": "^Bytedance-feishu$|^wechat$|^com\\.tencent\\.wechatappex$|^Weixin$|^WeChat$",
+        "ignore_case": true
+      }
+    },
+    {
+      "name": ["Comms"],
+      "rule": { "type": "none" },
+      "data": { "color": "#67E8F9" }
+    },
+    {
+      "name": ["Comms", "IM"],
+      "rule": {
+        "type": "regex",
+        "regex": "org\\.telegram\\.desktop|^Telegram$|Element \\||Signal|Discord|Slack|WhatsApp|Messenger",
+        "ignore_case": true
+      }
+    },
+    {
+      "name": ["Comms", "Email"],
+      "rule": {
+        "type": "regex",
+        "regex": "org\\.gnome\\.Evolution|Proton Mail|Thunderbird|Gmail|mutt|alpine",
+        "ignore_case": true
+      }
+    },
+    {
+      "name": ["Media"],
+      "rule": { "type": "none" },
+      "data": { "color": "#F87171" }
+    },
+    {
+      "name": ["Media", "Music"],
+      "rule": {
+        "type": "regex",
+        "regex": "音乐|Spotify|Deezer|Amazon Music|\\.m4a\\b|\\.mp3\\b|\\.flac\\b",
+        "ignore_case": true
+      }
+    },
+    {
+      "name": ["Media", "Video"],
+      "rule": {
+        "type": "regex",
+        "regex": "^vlc$|VLC|mpv|YouTube|Netflix|bilibili|哔哩哔哩",
+        "ignore_case": true
+      }
+    },
+    {
+      "name": ["Media", "Games"],
+      "rule": {
+        "type": "regex",
+        "regex": "Terraria|Baba Is You|^steam$|Steam|Minecraft|RimWorld",
+        "ignore_case": true
+      }
+    },
+    {
+      "name": ["Media", "Feeds"],
+      "rule": {
+        "type": "regex",
+        "regex": "Miniflux|^Feed —|Hacker News|Reddit",
+        "ignore_case": true
+      }
+    },
+    {
+      "name": ["Utilities"],
+      "rule": {
+        "type": "regex",
+        "regex": "org\\.gnome\\.Nautilus|^Nautilus$|org\\.gnome\\.SystemMonitor|System Monitor|Calculator|org\\.gnome\\.Loupe|keepassxc|org\\.keepassxc\\.KeePassXC|CopyQ|com\\.github\\.hluk\\.copyq|localsend|org\\.localsend\\.localsend_app|xdg-desktop-portal|Xdg-desktop-portal|hyprland-|gcr-prompter|ssh-askpass|zenity|obsproject|OBS ",
+        "ignore_case": true
+      }
+    },
+    {
+      "name": ["Uncategorized"],
+      "rule": { "type": "none" },
+      "data": { "color": "#CCC" }
+    }
+  ]
+}

@@ -50,7 +50,7 @@ in
   ];
 
   imports = [
-    ./activitywatch.nix
+    ./activitywatch
     ./dunst.nix
     ./fcitx5.nix
     ../common/ghostty.nix
