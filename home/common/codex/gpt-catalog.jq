@@ -1,7 +1,3 @@
-def with_context:
-  .context_window = 1000000
-  | .max_context_window = 1000000;
-
 def astra:
   if any(.models[]; .slug == "gpt-6.3-astra") then
     .models[] | select(.slug == "gpt-6.3-astra")
@@ -19,12 +15,11 @@ def astra:
 
 {
   models: [
-    (astra | .default_reasoning_level = "high" | with_context),
+    (astra | .default_reasoning_level = "high"),
     (
       .models[]
       | select(.slug == "gpt-6.1-sol")
       | .default_reasoning_level = "xhigh"
-      | with_context
     )
   ]
 }
