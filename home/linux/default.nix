@@ -2,22 +2,13 @@
   pkgs,
   agenix,
   inputs,
-  nixosConfig,
   ...
 }:
 let
-  common = import ../../lib/common.nix;
   wemeet-wayland = pkgs.callPackage ../../derivations/wemeet-wayland { inherit inputs; };
   copyq-wayland-clipboard-fix = pkgs.callPackage ../../derivations/copyq-wayland-clipboard-fix { };
 in
 {
-  home.homeDirectory = "/home/cuso4d";
-  home.username = common.username;
-
-  xdg.configFile."nix/nix.conf".text = ''
-    !include ${nixosConfig.age.secrets."nix-access-tokens.conf".path}
-  '';
-
   home.packages = with pkgs; [
     # GUI
     evolution
@@ -53,24 +44,20 @@ in
     ./activitywatch
     ./dunst.nix
     ./fcitx5.nix
-    ../common/ghostty.nix
     ./hypridle.nix
     ./hyprland.nix
     ./hyprlock.nix
     ./hyprpaper.nix
     ./herdr.nix
-    ../common/firefox.nix
-    ../common/agents
-    ../common/claude
-    ../common/codex
-    ../common/opencode
+  ]
+  ++ import ../common/desktop.nix
+  ++ [
     ./waybar.nix
     ./wofi
     ./xdg.nix
     agenix.homeManagerModules.default
   ];
 
-  programs.home-manager.enable = true;
   programs.zathura = {
     enable = true;
     mappings = {
@@ -98,13 +85,4 @@ in
     # CopyQ includes upstream commit 73b9fe63 (after 17.0.0).
     package = copyq-wayland-clipboard-fix;
   };
-
-  # This value determines the Home Manager release that your configuration is
-  # compatible with. This helps avoid breakage when a new Home Manager release
-  # introduces backwards incompatible changes.
-  #
-  # You should not change this value, even if you update Home Manager. If you do
-  # want to update the value, then make sure to first check the Home Manager
-  # release notes.
-  home.stateVersion = "24.11"; # Did you read the comment?
 }

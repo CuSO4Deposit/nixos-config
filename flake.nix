@@ -133,6 +133,8 @@
               nur
               ;
 
+            common = import ./lib/common.nix;
+
             mkServer =
               hostname:
               nixpkgs.lib.nixosSystem {
@@ -175,15 +177,11 @@
                   nix-ld.nixosModules.nix-ld
                   nur.modules.nixos.default
                   home-manager.nixosModules.home-manager
+                  ./modules/common/desktop.nix
                   {
                     environment.systemPackages = [ agenix.packages."x86_64-linux".default ];
-                    home-manager.backupFileExtension = "backup";
-                    home-manager.overwriteBackup = true;
                     home-manager.extraSpecialArgs = { inherit agenix inputs; };
-                    home-manager.useGlobalPkgs = true;
-                    home-manager.useUserPackages = true;
-                    home-manager.users.cuso4d = import ./home/linux;
-                    nixpkgs.config.allowUnfree = true;
+                    home-manager.users.${common.username} = import ./home/linux;
                   }
                 ];
               };
@@ -218,16 +216,10 @@
             inherit inputs;
           };
           modules = [
+            ./modules/darwin/base.nix
             ./hosts/neo
             inputs.agenix.darwinModules.default
             inputs.home-manager.darwinModules.home-manager
-            {
-              home-manager.backupFileExtension = "backup";
-              home-manager.overwriteBackup = true;
-              home-manager.useGlobalPkgs = true;
-              home-manager.useUserPackages = true;
-              home-manager.users.cuso4d = import ./home/darwin;
-            }
           ];
         };
 
@@ -236,6 +228,7 @@
           extraSpecialArgs = { inherit inputs; };
           modules = [
             inputs.agenix.homeManagerModules.default
+            ./home/standalone.nix
             ./hosts/racknerd/home.nix
           ];
         };

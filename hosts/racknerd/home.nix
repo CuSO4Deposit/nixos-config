@@ -58,15 +58,6 @@ in
     ];
   };
 
-  programs.nh = {
-    enable = true;
-    flake = "${config.home.homeDirectory}/.nixos";
-  };
-
-  xdg.configFile."nix/nix.conf".text = ''
-    experimental-features = nix-command flakes
-  '';
-
   age.secretsDir = secretsDir;
   age.secretsMountPoint = "${secretsDir}.d";
   age.secrets."rclone.conf".file = ../../secrets/rclone.conf.age;

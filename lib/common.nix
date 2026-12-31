@@ -1,5 +1,32 @@
-{
+let
+  zshHistorySize = 50000;
   username = "cuso4d";
+
+  nixFeatures = [
+    "nix-command"
+    "flakes"
+  ];
+in
+{
+  inherit username nixFeatures zshHistorySize;
+
+  nixSettings = {
+    experimental-features = nixFeatures;
+    trusted-users = [
+      username
+      "root"
+    ];
+  };
+
+  nixMirrors = [
+    "https://mirrors.ustc.edu.cn/nix-channels/store"
+    "https://mirrors.tuna.tsinghua.edu.cn/nix-channels/store"
+  ];
+
+  nh = homeDirectory: {
+    enable = true;
+    flake = "${homeDirectory}/.nixos";
+  };
 
   envVars = {
     EDITOR = "nvim";
@@ -31,7 +58,9 @@
     sudonvim = "sudo -E -s nvim";
   };
 
-  ohMyZsh = {
+  ohMyZsh = pkgs: {
+    enable = true;
+    package = pkgs.callPackage ../derivations/oh-cus-zsh { };
     plugins = [
       "direnv"
       "git"
@@ -121,7 +150,7 @@
 
     rgp() { command rg --color=always "$@" | less -R; }
 
-    SAVEHIST=50000
+    SAVEHIST=${toString zshHistorySize}
 
     # Run / develop / shell into my own flakes.
     #   nf run <attr> [args...]   -> nix run -- args

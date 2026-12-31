@@ -1,10 +1,3 @@
-# Edit this configuration file to define what should be installed on
-# your system. Help is available in the configuration.nix(5) man page, on
-# https://search.nixos.org/options and in the NixOS manual (`nixos-help`).
-
-# NixOS-WSL specific options are documented on the NixOS-WSL repository:
-# https://github.com/nix-community/NixOS-WSL
-
 {
   config,
   lib,
@@ -19,6 +12,8 @@ let
 in
 {
   imports = [
+    ../common/base.nix
+    ../common/cli.nix
     ./internal-cache.nix
   ];
 
@@ -38,70 +33,17 @@ in
 
   environment.variables = common.envVars;
 
-  age.secrets."nix-access-tokens.conf" = {
-    file = ../../secrets/nix-access-tokens.conf.age;
-    owner = common.username;
-  };
-
-  age.secrets."nixvim-minuet-deepseek-api-key" = {
-    file = ../../secrets/nixvim-minuet-deepseek-api-key.age;
-    mode = "0444";
-  };
-
-  age.secrets."deepseek-api-key" = {
-    file = ../../secrets/deepseek-api-key.age;
-    mode = "0444";
-  };
-
-  environment.etc."zshenv.local".text = ''
-    secret_path=${config.age.secrets."nixvim-minuet-deepseek-api-key".path}
-    if [ -r "$secret_path" ]; then
-      export NIXVIM_MINUET_DEEPSEEK_API_KEY="$(cat "$secret_path")"
-    fi
-    deepseek_key_path=${config.age.secrets."deepseek-api-key".path}
-    if [ -r "$deepseek_key_path" ]; then
-      export DEEPSEEK_API_KEY="$(cat "$deepseek_key_path")"
-    fi
-  '';
-  environment.etc."profile.local".text = ''
-    secret_path=${config.age.secrets."nixvim-minuet-deepseek-api-key".path}
-    if [ -r "$secret_path" ]; then
-      export NIXVIM_MINUET_DEEPSEEK_API_KEY="$(cat "$secret_path")"
-    fi
-    deepseek_key_path=${config.age.secrets."deepseek-api-key".path}
-    if [ -r "$deepseek_key_path" ]; then
-      export DEEPSEEK_API_KEY="$(cat "$deepseek_key_path")"
-    fi
-  '';
+  environment.etc."profile.local".text = config.environment.etc."zshenv.local".text;
 
   networking.resolvconf.enable = !(config.services.resolved.enable);
 
-  nix.gc = {
-    automatic = true;
-    dates = "weekly";
-    options = "--delete-older-than 30d";
-  };
-
+  nix.gc.dates = "weekly";
   nix.optimise.automatic = true;
-  nix.settings.auto-optimise-store = true;
-
-  nix.settings.experimental-features = [
-    "nix-command"
-    "flakes"
-  ];
-  # https://github.com/NixOS/nixpkgs/issues/158356#issuecomment-1556882689
-  nix.settings.substituters = lib.mkForce [
-    "https://mirrors.ustc.edu.cn/nix-channels/store"
-    "https://mirrors.tuna.tsinghua.edu.cn/nix-channels/store"
-  ];
-  # extra-substituters / extra-trusted-public-keys for the internal cache live
-  # in modules/linux/internal-cache.nix so a host can opt out of it.
-  nix.settings.trusted-users = [
-    "cuso4d"
-    "root"
-  ];
-
-  nixpkgs.config.allowUnfree = true;
+  nix.settings = common.nixSettings // {
+    auto-optimise-store = true;
+    # https://github.com/NixOS/nixpkgs/issues/158356#issuecomment-1556882689
+    substituters = lib.mkForce common.nixMirrors;
+  };
 
   # OOM configuration: prevent nix-daemon from freezing the system
   # https://discourse.nixos.org/t/nix-build-ate-my-ram/35752
@@ -129,9 +71,9 @@ in
   };
   services.journald.settings.Journal.SystemMaxUse = "1G";
 
-  users.users.cuso4d = {
+  users.users.${common.username} = {
     isNormalUser = true;
-    home = "/home/cuso4d";
+    home = "/home/${common.username}";
     # 0700 would zero the POSIX ACL mask on /home/cuso4d (the group-class
     # bits ARE the mask), silently dropping the u:syncthing:--x traverse
     # entry set via tmpfiles and breaking Syncthing. 0710 keeps mask=--x so
@@ -158,67 +100,21 @@ in
 
   users.defaultUserShell = pkgs.zsh;
 
-  programs.nh = {
-    enable = true;
-    flake = "${config.users.users.${common.username}.home}/.nixos";
-  };
+  programs.nh = common.nh config.users.users.${common.username}.home;
 
   programs.direnv = {
-    enable = true;
     loadInNixShell = true;
-    nix-direnv = {
-      enable = true;
-      package = pkgs.nix-direnv;
-    };
+    nix-direnv.package = pkgs.nix-direnv;
   };
 
-  programs.git = {
-    config = common.gitSettings;
-    enable = true;
-    lfs.enable = true;
-  };
-
-  programs.htop = {
-    enable = true;
-    settings = {
-      hide_kernel_threads = true;
-      hide_userland_threads = true;
-      highlight_base_name = true;
-      highlight_megabytes = true;
-      show_program_path = false;
-      tree_view = false;
-    };
-  };
-
-  programs.tmux = {
-    clock24 = true;
-    enable = true;
-    extraConfig = ''
-      set -g mouse on
-      set -s extended-keys on
-      set -as terminal-features ',xterm*:extkeys'
-    '';
-    keyMode = "vi";
-    plugins = with pkgs.tmuxPlugins; [
-      tokyo-night-tmux
-    ];
-  };
+  programs.git.config = common.gitSettings;
+  programs.tmux.extraConfig = lib.mkBefore "set -g mouse on";
 
   programs.zsh = {
     autosuggestions.enable = true;
-    enable = true;
-    histSize = 50000;
-
+    histSize = common.zshHistorySize;
     interactiveShellInit = common.zshInit;
-
-    ohMyZsh = {
-      enable = true;
-      package = pkgs.callPackage ../../derivations/oh-cus-zsh { };
-      inherit (common.ohMyZsh) plugins theme;
-    };
-
-    shellAliases = common.shellAliases;
-    syntaxHighlighting.enable = true;
+    ohMyZsh = common.ohMyZsh pkgs;
   };
 
   virtualisation.docker.enable = true;

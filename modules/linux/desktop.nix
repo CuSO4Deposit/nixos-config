@@ -5,7 +5,6 @@
   ...
 }:
 let
-  common = import ../../lib/common.nix;
   pkgs-logseq-electron-39 = import inputs.nixpkgs-logseq-electron-39 {
     system = pkgs.stdenv.hostPlatform.system;
     config.allowUnfree = true;
@@ -58,8 +57,6 @@ in
       libnotify
       pavucontrol # Pipewire graphical tool
     ];
-
-    fonts.packages = common.fonts pkgs;
 
     i18n.defaultLocale = "en_US.UTF-8";
     i18n.extraLocaleSettings = {
