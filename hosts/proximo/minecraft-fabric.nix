@@ -45,6 +45,10 @@ let
         name = "CorundumBlock";
         uuid = "42fcf111-7ee6-32dd-9e54-d6a6dadb19c0";
       }
+      {
+        name = "Shu_JianSheng";
+        uuid = "136251c4-2074-3eb2-82eb-fa3a37389923";
+      }
     ]
   );
 

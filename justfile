@@ -35,10 +35,8 @@ test-mac:
 build-runner-1:
   nixos-rebuild build --flake .#$(hostname) --sudo --max-jobs 1
 
-# nh os switch -H nightcord-{{host}} --target-host {{host}} .
-# Switch another NixOS host over ssh (default `proximo`), snapshot the lock, and commit.
 switch-remote host="proximo":
-  nixos-rebuild switch --flake .#nightcord-{{host}} --sudo --ask-sudo-password --target-host {{host}}
+  nh os switch -H nightcord-{{host}} --target-host {{host}} .
   mkdir -p locks
   cp flake.lock locks/{{host}}/flake.lock
   git add .
@@ -76,23 +74,11 @@ test-cached:
   git add flake.lock
   nh os test --no-update-lock-file --no-write-lock-file .
 
-# nh os switch -H nightcord-{{host}} --target-host {{host}} --no-update-lock-file --no-write-lock-file .
-# Switch a remote NixOS host reusing the internal cache's lock (default `proximo`); commits.
-switch-remote-cached host="proximo":
-  cp /var/lib/nix-auto-build/flake.lock flake.lock
-  git add flake.lock
-  nixos-rebuild switch --flake .#nightcord-{{host}} --sudo --ask-sudo-password --target-host {{host}} --no-update-lock-file --no-write-lock-file
-  mkdir -p locks
-  cp flake.lock locks/{{host}}/flake.lock
-  git add -A flake.lock locks/{{host}}
-  git commit -v
-
-# nh os test -H nightcord-{{host}} --target-host {{host}} --no-update-lock-file --no-write-lock-file .
 # Test a remote NixOS host against the internal cache's lock (default `proximo`).
 test-remote-cached host="proximo":
   cp /var/lib/nix-auto-build/flake.lock flake.lock
   git add flake.lock
-  nixos-rebuild test --flake .#nightcord-{{host}} --sudo --ask-sudo-password --target-host {{host}} --no-update-lock-file --no-write-lock-file
+  nh os test -H nightcord-{{host}} --target-host {{host}} --no-update-lock-file --no-write-lock-file .
 
 # Rebuild without consulting the internal binary cache. Use when the cache is
 # unreachable (dead office tunnel / hung RustFS mount): a stalled substituter
@@ -123,7 +109,6 @@ alias br1 := build-runner-1
 alias sr := switch-remote
 alias tr := test-remote
 alias tc := test-cached
-alias src := switch-remote-cached
 alias trc := test-remote-cached
 alias srh := switch-hm
 alias snc := switch-nocache
