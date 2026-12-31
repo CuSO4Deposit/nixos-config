@@ -219,6 +219,10 @@
     "-${pkgs.iproute2}/bin/ip link del wg2"
   ];
 
+  environment.systemPackages = with pkgs; [
+    hmcl
+  ];
+
   programs.mosh.enable = true;
   programs.steam.enable = true;
 
