@@ -23,7 +23,7 @@ let
     enforce-whitelist = true;
     gamemode = "survival";
     level-name = levelName;
-    max-players = 4;
+    max-players = 16;
     motd = "点我放松一下";
     online-mode = false;
     server-port = port;
