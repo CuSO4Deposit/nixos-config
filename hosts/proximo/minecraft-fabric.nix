@@ -54,6 +54,28 @@ let
 
   eulaFile = builtins.toFile "fabric-eula.txt" "eula=true\n";
 
+  fujiConfigFile = pkgs.writeText "fuji-config.json" (
+    builtins.toJSON {
+      modules = {
+        home = {
+          enable = true;
+        };
+        tpa = {
+          enable = true;
+        };
+        teleport_warmup = {
+          enable = true;
+        };
+        command_toolbox = {
+          enable = true;
+          warp = {
+            enable = true;
+          };
+        };
+      };
+    }
+  );
+
   stopScript = pkgs.writeShellScript "minecraft-fabric-stop" ''
     echo stop > ${fifo}
 
@@ -152,6 +174,10 @@ in
 
         cp -f ${whitelistFile} whitelist.json
         chmod +w whitelist.json
+
+        mkdir -p config/fuji
+        cp -f ${fujiConfigFile} config/fuji/config.json
+        chmod +w config/fuji/config.json
       '';
 
       serviceConfig = {
