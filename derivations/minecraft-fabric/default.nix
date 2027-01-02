@@ -69,6 +69,10 @@ let
     url = "https://cdn.modrinth.com/data/7tEfOcA7/versions/GKiA7PV4/mezz_config-26.3-fabric-0.6.8.jar";
     hash = "sha256-kIkTf8JD5TIi2Wm60sWJiCAPHDlP5hFvvfAbyEqwLlE=";
   };
+  fuji = pkgs.fetchurl {
+    url = "https://cdn.modrinth.com/data/1TowMm2v/versions/QFw23LsJ/fuji-fabric-14.12.0-38824a5371-mc26.3.jar";
+    hash = "sha256-OjT3h1v/H+61DWVI0i4RK4WS6vn3neg1X+vEC4DWQZ8=";
+  };
 
   mods = pkgs.runCommand "minecraft-fabric-mods" { } ''
     mkdir -p $out
@@ -79,6 +83,7 @@ let
     ln -s ${jei} $out/jei-26.3-fabric-31.14.0.72.jar
     ln -s ${jade} $out/Jade-mc26.3-Fabric-26.3.5.jar
     ln -s ${mezzConfig} $out/mezz_config-26.3-fabric-0.6.8.jar
+    ln -s ${fuji} $out/fuji-fabric-14.12.0-mc26.3.jar
   '';
 
   vanillaUnbundled =
